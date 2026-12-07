@@ -47,17 +47,17 @@ std::string GetCurrentTime()
 // incrementing status values corespond to incrementing severity.
 // 0: DEBUG - gray
 // 1:  INFO - green
-// 3:  WARN - yellow
-// 4: ERROR - red
-// 5: FATAL - red background
+// 2:  WARN - yellow
+// 3: ERROR - red
+// 4: FATAL - red background
 void FL_LOG(int status, std::string msg, std::string ref = "null") {
     std::string current_time = GetCurrentTime();
     std::cout << Terminal::Color::DarkGray << "[" << current_time << "] " << Terminal::Color::Reset;
 
     // check status
     if(status == 0) { std::cout << "DEBUG" << Terminal::Color::Reset; }
-    else if(status == 1) { std::cout << Terminal::Color::DarkGreen << " INFO" << Terminal::Color::Reset; }
-    else if(status == 2) { std::cout << Terminal::Color::DarkYellow << " WARN" << Terminal::Color::Reset; }
+    else if(status == 1) { std::cout << Terminal::Color::DarkGreen << "INFO" << Terminal::Color::Reset; }
+    else if(status == 2) { std::cout << Terminal::Color::DarkYellow << "WARN" << Terminal::Color::Reset; }
     else if(status == 3) { std::cout << Terminal::Color::DarkRed << "ERROR" << Terminal::Color::Reset; }
     else if(status == 4) { std::cout << Terminal::Color::Black << Terminal::Background::DarkRed << "FATAL" << Terminal::Color::Reset; }
 

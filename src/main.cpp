@@ -36,6 +36,10 @@ using std::string; using std::cout; using std::endl;
 
 
 int main() {
+    // set tracelog level
+    SetTraceLogLevel(LOG_NONE);     // TODO: None on release builds, info on debug builds
+
+
     SetConfigFlags(FLAG_WINDOW_HIGHDPI); // For high-dpi retina screens; should have no effect on windows-envs.
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     std::string title = std::string("floret ") + VERSION_STR;
@@ -43,15 +47,13 @@ int main() {
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     SetTargetFPS(60);
 
-    FL_LOG(0, "Hello, World!");
-    FL_LOG(1, "Hello, World!");
-    FL_LOG(2, "Hello, World!");
-    FL_LOG(3, "Hello, xo");
-    FL_LOG(4, "yo should be fat boi");
-
     // Initialize Fonts
+    FL_LOG(1, "Loading fonts...");
+    FL_LOG(1, "Load Inter_18pt_Light.h into memory");
     Font f_light = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Light_data, Assets::Inter_18pt_Light_size, 16, nullptr, 0);
+    FL_LOG(1, "Load Inter_18pt_Regular.h into memory");
     Font f_reg = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Regular_data, Assets::Inter_18pt_Regular_size, 16, nullptr, 0);
+    FL_LOG(1, "Load Inter_18pt_SemiBold.h into memory");
     Font f_bold = LoadFontFromMemory(".ttf", Assets::Inter_18pt_SemiBold_data, Assets::Inter_18pt_SemiBold_size, 16, nullptr, 0);
 
     while (!WindowShouldClose()) {
