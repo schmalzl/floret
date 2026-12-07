@@ -21,14 +21,11 @@
 </div>
 
 <table style="border: none; border-collapse: collapse;">
-  <tr>
-    <td width="45%" valign="top" style="border: none; padding: 12px;">
-      <img src="./docs/assets/floret1_logo.png"
-           width="100%"
-           alt="floret logo"
-           style="display: block;">
-    </td>
-    <td width="55%" valign="top" style="border: none; padding: 12px;">
+<tr>
+<td width="45%" align="center" valign="middle" style="border: none;">
+<img src="./docs/assets/floret1_logo.png" width="100%" alt="floret logo">
+</td>
+<td width="55%" valign="middle" style="border: none;">
 
 
 **An open-source, light-weight and speed optimized drawing application for sketching, creating, modifying and exporting images while relying entirly on keyboard controls and commands to navigate.**
