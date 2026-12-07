@@ -5,47 +5,57 @@
 set -eu
 
 INPUT_DIR="${1:-assets}"
-OUTPUT="${2:-assets.h}"
+OUTPUT_DIR="${2:-src/headers}"
 
 if [ ! -d "$INPUT_DIR" ]; then
-    echo "Error: directory '$INPUT_DIR' does not exist."
+    echo "Error: Input directory '$INPUT_DIR' does not exist." >&2
     exit 1
 fi
 
-OUTPUT_DIR=$(dirname "$OUTPUT")
 mkdir -p "$OUTPUT_DIR"
 
-# Header
-cat > "$OUTPUT" <<'EOF'
-#pragma once
+# Convert a filename into a valid C++ identifier.
+make_identifier() {
+    printf '%s' "$1" |
+        sed 's/[^a-zA-Z0-9_]/_/g; s/^[0-9]/_&/'
+}
 
-#include <cstddef>
-#include <cstdint>
+# Process every file recursively.
+find "$INPUT_DIR" -type f | while IFS= read -r file; do
 
-namespace Assets {
-EOF
+    # Preserve the relative directory structure.
+    relative="${file#"$INPUT_DIR"/}"
 
-# process every file recursively
-find "$INPUT_DIR" -type f | sort | while IFS= read -r file; do
+    # Determine output path.
+    relative_dir=$(dirname "$relative")
+    filename=$(basename "$relative")
+    name="${filename%.*}"
 
-    # Generate c++ compatible identifier
-    name=$(printf '%s' "$file" | sed \
-        -e 's/[^a-zA-Z0-9_]/_/g' \
-        -e 's/^[0-9]/_&/')
+    output_subdir="$OUTPUT_DIR/$relative_dir"
+    output_file="$output_subdir/$name.h"
 
-    echo "Embedding: $file"
+    mkdir -p "$output_subdir"
 
-    # generate byte array
-    xxd -i "$file" | sed \
-        -e "s/unsigned char [^[]*/inline constexpr unsigned char ${name}/" \
-        -e "s/unsigned int .*_len/inline constexpr unsigned int ${name}_len/"
+    # Generate a descriptive variable name.
+    identifier=$(make_identifier "$name")
 
-done >> "$OUTPUT"
+    echo "Generating: $output_file"
 
-# close namespace
-cat >> "$OUTPUT" <<'EOF'
+    # Generate header.
+    {
+        printf '#pragma once\n\n'
+        printf '#include <cstddef>\n\n'
 
-} // namespace Assets
-EOF
+        printf 'namespace Assets {\n\n'
 
-echo "Generated: $OUTPUT"
+        xxd -i "$file" |
+            sed \
+                -e "s/^unsigned char [^[]*/inline unsigned char ${identifier}_data/" \
+                -e "s/^unsigned int [^ ]*_len/inline unsigned int ${identifier}_size/"
+
+        printf '\n} // namespace Assets\n'
+    } > "$output_file"
+
+done
+
+echo "Asset headers generated successfully."
