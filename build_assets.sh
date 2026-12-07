@@ -1,5 +1,5 @@
 #!/bin/sh
-# floret - build_assets.sh
+# floret - build_assets.sh POSIX shell script
 # Convert assets required for building floret into c++ headers (e.g. .ttf fonts)
 
 set -eu
