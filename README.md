@@ -14,25 +14,28 @@
 ![Version](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square)
 ![built without](https://img.shields.io/badge/built%20without-AI-lightgrey?style=flat-square)
 
-| [The Pitch](#the-pitch) - [Features](#features) - [Getting Started](#getting-started) - [How it works](#how-it-works) - [Demo](#demo) - [The Goal](#the-goal) |
+| [The Pitch](#the-pitch) - [Features](#features) - [Getting Started](#getting-started) - [How it works](#how-it-works) - [The Goal](#the-goal) |
 :----------------------------------------------------------: |
-| [Releases & Changelogs](#releases--changelogs) - [Documentation](#documentation) -[Statistics](#statistics) - [Support & FAQ](#support--faq) - [Gallery](#gallery) - [Credits](#credits) - [License](#license)
+| [Releases & Changelogs](#releases--changelogs) - [Documentation](#documentation) - [Support & FAQ](#support--faq) - [Gallery](#gallery) - [Credits](#credits) - [License](#license)
 
 </div>
 
 <table style="border: none; border-collapse: collapse;">
-<tr>
-<td width="45%" align="center" valign="middle" style="border: none;">
-<img src="./docs/assets/floret1_logo.png" width="100%" alt="floret logo">
-</td>
-<td width="55%" valign="middle" style="border: none;">
+  <tr>
+    <td width="45%" valign="top" style="border: none; padding: 12px;">
+      <img src="./docs/assets/floret1_logo.png"
+           width="100%"
+           alt="floret logo"
+           style="display: block;">
+    </td>
+    <td width="55%" valign="top" style="border: none; padding: 12px;">
 
 
 **An open-source, light-weight and speed optimized drawing application for sketching, creating, modifying and exporting images while relying entirly on keyboard controls and commands to navigate.**
 
-
-Floret is designed to provide an intuitive, keyboard-driven drawing environment with a comprehensive set of built-in tools for creating, editing and managing visual compositions. Its integrated systems allow users to work efficiently through precise keyboard controls, commands and streamlined workflows, eliminating unnecessary complexity and allowing them to focus on the creative process rather than navigating conventional graphical interfaces built for a environment with a computer mouse.
+Floret integrates essential drawing tools and editing features into a cohesive workspace, providing a consistent and efficient approach to working with visual compositions. Its streamlined interface and carefully designed workflows prioritize simplicity and precision, avoiding the unnecessary complexity often found in traditional graphics software.
 
 </td>
 </tr>
 </table>
+
