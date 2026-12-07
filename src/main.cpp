@@ -1,10 +1,62 @@
-// floret test application - makefile
+// floret, v0.1.0 WIP
+// main code entrypoint & developer documentation
+// Copyright (c) 2026 Kian Schmalzl - MIT License.
+
+// Versioning: Modified Semantic Versioning: MAJOR.MINOR.MICRO BUILD_TYPE
+// where: MAJOR equals every big floret release, e.g. floret 2 : 2.XX.XX
+
+// INCLUDES
+// System includes
 #include <iostream>
-#include "raylib/src/raylib.h"
-#include "toml++/toml.hpp"
+using std::string; using std::cout; using std::endl;
+// External tool includes
+#include "raylib/src/raylib.h" // raylib
+#include "toml++/toml.hpp" // toml
+// Internal tool includes
+#include "core/fl_log.h" // FL_LOG
+#include "core/fl_assert.h" // FL_ASSERT, FL_ASSERT_PARANOID
+// Asset includes
+#include "headers/Inter_18pt-Light.h"
 #include "headers/Inter_18pt-Regular.h"
+#include "headers/Inter_18pt-SemiBold.h"
+
+// DEFINITIONS
+// Versioning, Copyright, misc. strings
+#define VERSION_STR "0.1.0 WIP"
+// Window Settings
+#define WINDOW_WIDTH 1440
+#define WINDOW_HEIGHT 900
+#define MINIMUM_WINDOW_WIDTH 1024
+#define MINIMUM_WINDOW_HEIGHT 640
+// Colours
+#define FL_PRECOLOR_WHITE {255, 255, 255, 255}
+#define FL_PRECOLOR_BLACK {0, 0, 0, 255}
+#define FL_PRECOLOR_BG {40, 40, 40, 255}
+
+
 
 int main() {
-    InitWindow(400, 400, "title");
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI); // For high-dpi retina screens; should have no effect on windows-envs.
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
+    std::string title = std::string("floret ") + VERSION_STR;
+    InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, title.c_str()); // initalize in default size
+    SetConfigFlags(FLAG_FULLSCREEN_MODE);
+    SetTargetFPS(60);
+
+    FL_LOG(0, "Hello, World!");
+    FL_LOG(1, "Hello, World!");
+    FL_LOG(2, "Hello, World!");
+    FL_LOG(3, "Hello, xo");
+    FL_LOG(4, "yo should be fat boi");
+
+    // Initialize Fonts
+    Font f_light = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Light_data, Assets::Inter_18pt_Light_size, 16, nullptr, 0);
+    Font f_reg = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Regular_data, Assets::Inter_18pt_Regular_size, 16, nullptr, 0);
+    Font f_bold = LoadFontFromMemory(".ttf", Assets::Inter_18pt_SemiBold_data, Assets::Inter_18pt_SemiBold_size, 16, nullptr, 0);
+
+    while (!WindowShouldClose()) {
+
+    }
+    CloseWindow();
     return 0;
 }
