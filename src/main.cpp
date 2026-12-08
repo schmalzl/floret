@@ -38,7 +38,7 @@ using std::string; using std::cout; using std::endl;
 
 int main() {
     // set tracelog level
-    //SetTraceLogLevel(LOG_NONE);     // TODO: None on release builds, info on debug builds
+    SetTraceLogLevel(LOG_NONE);
 
 
     // For high-dpi retina screens; should have no effect on windows-envs.
