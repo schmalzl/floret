@@ -16,8 +16,10 @@ using std::string; using std::cout; using std::endl;
 #include "core/fl_log.h" // FL_LOG
 #include "core/fl_assert.h" // FL_ASSERT, FL_ASSERT_PARANOID
 #include "core/displayinfo.h" // FL_DISPLAYINFO
-#include "core/uiutil.h"
-#include "font.h"
+#include "core/uiutil.h" // scaling tools
+#include "font.h" // fonts
+#include "window/text.h" // automatic log text handling
+#include "states/state.h" // state manager
 // Asset includes
 #include "headers/Inter_18pt-Light.h"
 #include "headers/Inter_18pt-Regular.h"
@@ -41,7 +43,6 @@ int main() {
     // set tracelog level
     SetTraceLogLevel(LOG_NONE);
 
-
     // For high-dpi retina screens; should have no effect on windows-envs.
     SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_WINDOW_RESIZABLE);
     std::string title = std::string("floret ") + VERSION_STR;
@@ -55,7 +56,8 @@ int main() {
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(FL_PRECOLOR_BLACK);
-        DrawTextEx(FL_Font::font_regular, "floret", {10, 10}, FL_UI::GetFontSize(16), 0, FL_PRECOLOR_WHITE);
+        FL_STATEMGR::checkstate();
+        FL_UI::reset_buffer();
         EndDrawing();
     }
     FL_Font::Unload();
