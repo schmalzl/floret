@@ -16,7 +16,8 @@ using std::string; using std::cout; using std::endl;
 #include "core/fl_log.h" // FL_LOG
 #include "core/fl_assert.h" // FL_ASSERT, FL_ASSERT_PARANOID
 #include "core/displayinfo.h" // FL_DISPLAYINFO
-#include "uiutil.h"
+#include "core/uiutil.h"
+#include "font.h"
 // Asset includes
 #include "headers/Inter_18pt-Light.h"
 #include "headers/Inter_18pt-Regular.h"
@@ -48,20 +49,16 @@ int main() {
     SetTargetFPS(60);
 
     // Initialize Fonts
-    // Note: Generate glyphs at 2x resolution for High-DPI displays
-    FL_LOG(1, "Load Inter_18pt_Light.h into memory");
-    Font f_light = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Light_data, Assets::Inter_18pt_Light_size, 32, nullptr, 0);
-    FL_LOG(1, "Load Inter_18pt_Regular.h into memory");
-    Font f_reg = LoadFontFromMemory(".ttf", Assets::Inter_18pt_Regular_data, Assets::Inter_18pt_Regular_size, 32, nullptr, 0);
-    FL_LOG(1, "Load Inter_18pt_SemiBold.h into memory");
-    Font f_bold = LoadFontFromMemory(".ttf", Assets::Inter_18pt_SemiBold_data, Assets::Inter_18pt_SemiBold_size, 32, nullptr, 0);
+    // Note: Generate glyphs at 2x resolution for High-DPI displays (handled in font.cpp)
+    FL_Font::Load();
 
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(FL_PRECOLOR_BLACK);
-        DrawTextEx(f_reg, "floret", {10, 10}, UI::GetFontSize(16), 0, FL_PRECOLOR_WHITE);
+        DrawTextEx(FL_Font::font_regular, "floret", {10, 10}, FL_UI::GetFontSize(16), 0, FL_PRECOLOR_WHITE);
         EndDrawing();
     }
+    FL_Font::Unload();
     CloseWindow();
     return 0;
 }

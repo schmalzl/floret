@@ -1,7 +1,7 @@
 #pragma once
 #include "raylib.h"
 
-namespace UI {
+namespace FL_UI {
     constexpr float REFERENCE_SCALE = 2.0f;
     inline float Scale = 1.0f;
 
