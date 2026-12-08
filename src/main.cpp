@@ -20,10 +20,7 @@ using std::string; using std::cout; using std::endl;
 #include "font.h" // fonts
 #include "window/text.h" // automatic log text handling
 #include "states/state.h" // state manager
-// Asset includes
-#include "headers/Inter_18pt-Light.h"
-#include "headers/Inter_18pt-Regular.h"
-#include "headers/Inter_18pt-SemiBold.h"
+#include "imageutil.h" // image loader / unloader
 
 // DEFINITIONS
 // Versioning, Copyright, misc. strings
@@ -52,6 +49,8 @@ int main() {
     // Initialize Fonts
     // Note: Generate glyphs at 2x resolution for High-DPI displays (handled in font.cpp)
     FL_Font::Load();
+    // Load images
+    FL_IMAGE::Load();
 
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -60,6 +59,7 @@ int main() {
         FL_UI::reset_buffer();
         EndDrawing();
     }
+    FL_IMAGE::Unload();
     FL_Font::Unload();
     CloseWindow();
     return 0;

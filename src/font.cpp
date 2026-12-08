@@ -12,12 +12,13 @@ namespace FL_Font {
     Font font_bold;
 
     void Load() {
+        const int fontRasterSize = (int)(40.0f * ((float)GetRenderWidth() / GetScreenWidth()));
         FL_LOG(1, "Load Inter Light into memory");
         font_light= LoadFontFromMemory(
             ".ttf",
             Assets::Inter_18pt_Light_data,
             Assets::Inter_18pt_Light_size,
-            32, nullptr, 0
+            fontRasterSize, nullptr, 0
         );
 
         FL_LOG(1, "Load Inter Regular into memory");
@@ -25,7 +26,7 @@ namespace FL_Font {
             ".ttf",
             Assets::Inter_18pt_Regular_data,
             Assets::Inter_18pt_Regular_size,
-            32, nullptr, 0
+            fontRasterSize, nullptr, 0
         );
 
         FL_LOG(1, "Load Inter SemiBold into memory");
@@ -33,7 +34,7 @@ namespace FL_Font {
             ".ttf",
             Assets::Inter_18pt_SemiBold_data,
             Assets::Inter_18pt_SemiBold_size,
-            32, nullptr, 0
+            fontRasterSize, nullptr, 0
         );
     }
 
