@@ -57,7 +57,9 @@ int main() {
     Font f_bold = LoadFontFromMemory(".ttf", Assets::Inter_18pt_SemiBold_data, Assets::Inter_18pt_SemiBold_size, 16, nullptr, 0);
 
     while (!WindowShouldClose()) {
-
+        BeginDrawing();
+        ClearBackground(FL_PRECOLOR_BLACK);
+        EndDrawing();
     }
     CloseWindow();
     return 0;
